@@ -1,0 +1,25 @@
+{% extends 'template.html' %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<div class="titulo"><span class="eyebrow">Nosso catálogo</span><h1>Produtos e Serviços</h1><p>Conheça os serviços do ateliê e as peças das nossas lojas parceiras.</p></div>
+<h2>Serviços do Nosso Ateliê</h2><p class="secao" style="margin-top:0">Cadastrados no banco de dados local.</p>
+<div class="grid">
+{% for s in locais %}
+    <div class="card">
+        {% if s.imagem %}<img class="foto" src="{{ s.imagem.url }}" alt="{{ s.nome }}">{% endif %}
+        <div class="corpo"><h3>{{ s.nome }}</h3><p>{{ s.descricao }}</p><span class="preco">R$ {{ s.preco }}</span>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'comprar' s.id %}">{% csrf_token %}<button class="btn sm" type="submit">Comprar</button></form>
+            {% else %}<a class="btn sm claro" href="{% url 'login' %}?next={% url 'produtos' %}">Entre para comprar</a>{% endif %}
+        </div>
+    </div>
+{% empty %}<p>Nenhum serviço disponível.</p>{% endfor %}
+</div>
+<h2 class="secao">Produtos das Lojas Parceiras</h2>
+<div class="grid">
+{% for p in parceiros %}
+    <div class="card"><img class="foto" src="{{ p.image }}" alt="{{ p.title }}">
+        <div class="corpo"><h3>{{ p.title|truncatechars:38 }}</h3><p>{{ p.description|truncatechars:80 }}</p><span class="preco">US$ {{ p.price }}</span></div></div>
+{% empty %}<p>Os produtos parceiros estão indisponíveis no momento.</p>{% endfor %}
+</div>
+{% endblock %}

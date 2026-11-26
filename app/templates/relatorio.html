@@ -1,0 +1,22 @@
+{% extends 'template.html' %}
+{% block titulo %}Relatórios{% endblock %}
+{% block conteudo %}
+<div class="topo"><div><span class="eyebrow">Análise de dados</span><h1>Relatórios de Serviços</h1><p class="ajuda">Acompanhe os dados e a situação dos serviços cadastrados.</p></div></div>
+<div class="stats"><div class="stat"><small>Cadastrados</small><b>{{ total }}</b><span class="ajuda">Total de serviços</span></div>
+<div class="stat"><small>Disponíveis</small><b>{{ ativos }}</b><span class="ajuda">Serviços ativos</span></div>
+<div class="stat"><small>Indisponíveis</small><b>{{ inativos }}</b><span class="ajuda">Serviços inativos</span></div></div>
+<h2>Visão geral</h2>
+<div class="graficos" style="margin-top:12px">
+<div class="card borda"><h3>Serviços por categoria</h3><div style="height:250px"><canvas id="gCat"></canvas></div></div>
+<div class="card borda"><h3>Situação dos serviços</h3><div style="height:250px"><canvas id="gSit"></canvas></div></div></div>
+{{ categorias_labels|json_script:"catL" }}{{ categorias_valores|json_script:"catV" }}{{ status_labels|json_script:"stL" }}{{ status_valores|json_script:"stV" }}
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const j = id => JSON.parse(document.getElementById(id).textContent);
+new Chart(document.getElementById('gCat'), {type:'bar', data:{labels:j('catL'), datasets:[{label:'Serviços', data:j('catV'), backgroundColor:'#7b1e3a'}]},
+  options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+new Chart(document.getElementById('gSit'), {type:'doughnut', data:{labels:j('stL'), datasets:[{data:j('stV'), backgroundColor:['#7b1e3a','#e9b872']}]},
+  options:{maintainAspectRatio:false}});
+</script>
+{% endblock %}

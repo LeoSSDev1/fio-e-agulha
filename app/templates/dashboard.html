@@ -1,0 +1,14 @@
+{% extends 'template.html' %}
+{% block titulo %}Dashboard{% endblock %}
+{% block conteudo %}
+<section class="hero" style="padding:28px 32px"><span class="eyebrow">Painel do usuário</span><h1 style="font-size:26px">Olá, {{ user.first_name|default:user.username }}!</h1><p>Bem-vindo ao seu painel. Escolha uma das opções abaixo para continuar.</p></section>
+<h2>Meu espaço</h2><p class="secao" style="margin-top:0">Gerencie suas informações, pedidos e as funcionalidades da plataforma.</p>
+<div class="grid2">
+    <div class="card borda"><span class="eyebrow">Minha conta</span><h3>Editar Perfil</h3><p>Consulte e atualize seus dados pessoais.</p><p style="margin-top:8px"><a href="{% url 'perfil' %}"><b>Acessar perfil →</b></a></p></div>
+    <div class="card borda"><span class="eyebrow">Comunicação</span><h3>Contatos</h3><p>Consulte e gerencie as mensagens recebidas.</p><p style="margin-top:8px"><a href="{% url 'lista_contatos' %}"><b>Gerenciar contatos →</b></a></p></div>
+    <div class="card borda"><span class="eyebrow">Gerenciamento</span><h3>Serviços</h3><p>Cadastre, consulte e gerencie os serviços do ateliê.</p><p style="margin-top:8px"><a href="{% url 'servicos' %}"><b>Gerenciar serviços →</b></a></p></div>
+    <div class="card borda"><span class="eyebrow">Nossa equipe</span><h3>Equipe</h3><p>Gerencie integrantes, cargos e biografias.</p><p style="margin-top:8px"><a href="{% url 'integrantes' %}"><b>Gerenciar equipe →</b></a></p></div>
+    <div class="card borda"><span class="eyebrow">Minhas compras</span><h3>Meus Pedidos</h3><p>Veja os serviços que você contratou.</p><p style="margin-top:8px"><a href="{% url 'meus_pedidos' %}"><b>Visualizar pedidos →</b></a></p></div>
+    <div class="card borda"><span class="eyebrow">Análises</span><h3>Relatórios</h3><p>Dados e gráficos sobre os serviços.</p><p style="margin-top:8px"><a href="{% url 'relatorios' %}"><b>Acessar relatórios →</b></a></p></div>
+</div>
+{% endblock %}

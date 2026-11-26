@@ -1,0 +1,20 @@
+{% extends 'template.html' %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<section class="hero">
+    <span class="eyebrow">Ateliê de costura e moda</span>
+    <h1>Bem-vindo ao Fio & Agulha</h1>
+    <p>Ajustes, costura sob medida, customização de peças e consultoria de estilo. Cuidamos de cada detalhe para a roupa ter a sua cara.</p>
+    <a class="btn ouro" href="{% url 'produtos' %}">Conheça nossos serviços</a>
+</section>
+<h2>O que é o Fio & Agulha?</h2>
+<p class="secao">Somos um ateliê que une a tradição da costura artesanal com a praticidade de pedir online. Aqui você contrata serviços do ateliê e ainda descobre peças de lojas parceiras.</p>
+<h2 class="secao">Por que escolher a gente?</h2>
+<div class="grid2">
+    <div class="card borda"><h3>Feito sob medida</h3><p>Cada peça é ajustada ao seu corpo e ao seu estilo, sem soluções de prateleira.</p></div>
+    <div class="card borda"><h3>Qualidade artesanal</h3><p>Costureiras experientes, bons tecidos e acabamento caprichado.</p></div>
+    <div class="card borda"><h3>Pedido online</h3><p>Faça seu cadastro, escolha o serviço e acompanhe tudo em "Meus Pedidos".</p></div>
+    <div class="card borda"><h3>Lojas parceiras</h3><p>Veja também roupas e acessórios de parceiros, em um só lugar.</p></div>
+</div>
+<div class="aviso"><h3>Comece agora!</h3><p>Crie sua conta e peça seu primeiro serviço em poucos cliques.</p></div>
+{% endblock %}

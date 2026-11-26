@@ -1,0 +1,11 @@
+{% extends 'template.html' %}
+{% block titulo %}Contatos{% endblock %}
+{% block conteudo %}
+<div class="topo"><div><span class="eyebrow">Gerenciamento</span><h1>Nossos Contatos</h1><p class="ajuda">Mensagens recebidas pelo formulário de contato.</p></div>
+<div class="stat"><small>Total de contatos</small><b>{{ contatos|length }}</b></div></div>
+<div class="tabela"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Mensagem</th><th>Ação</th></tr></thead><tbody>
+{% for c in contatos %}<tr><td><b>{{ c.nome }}</b></td><td>{{ c.email }}</td><td>{{ c.telefone }}</td><td>{{ c.mensagem }}</td>
+<td><form method="post" action="{% url 'del_contato' c.id %}" onsubmit="return confirm('Excluir este contato?');">{% csrf_token %}<button class="btn perigo sm">Excluir</button></form></td></tr>
+{% empty %}<tr><td colspan="5">Nenhuma mensagem recebida.</td></tr>{% endfor %}</tbody></table></div>
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

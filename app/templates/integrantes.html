@@ -1,0 +1,13 @@
+{% extends 'template.html' %}
+{% block titulo %}Equipe{% endblock %}
+{% block conteudo %}
+<div class="topo"><div><h1>Gerenciar Integrantes</h1><p class="ajuda">Cadastre, consulte, edite e exclua os integrantes (banco remoto Supabase).</p></div><a class="btn" href="{% url 'addIntegrante' %}">+ Novo Integrante</a></div>
+{% if erro %}<div class="msg error">Erro ao acessar o Supabase: {{ erro }}</div>{% endif %}
+<div class="tabela"><table><thead><tr><th>ID</th><th>Foto</th><th>Nome</th><th>Cargo</th><th>Biografia</th><th>Ações</th></tr></thead><tbody>
+{% for i in equipe %}<tr><td>{{ i.id }}</td><td>{% if i.foto_url %}<img class="avatar" src="{{ i.foto_url }}" alt="">{% endif %}</td><td><b>{{ i.nome }}</b></td><td>{{ i.cargo }}</td><td>{{ i.biografia }}</td>
+<td style="white-space:nowrap"><a class="btn claro sm" href="{% url 'editIntegrante' i.id %}">Editar</a>
+<form method="post" action="{% url 'delIntegrante' i.id %}" style="display:inline" onsubmit="return confirm('Deseja realmente excluir?');">{% csrf_token %}<button class="btn perigo sm">Excluir</button></form></td></tr>
+{% empty %}<tr><td colspan="6">Nenhum integrante cadastrado.</td></tr>{% endfor %}</tbody></table></div>
+<p class="ajuda" style="margin-top:10px">Total de integrantes cadastrados: <b>{{ equipe|length }}</b></p>
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'template.html' %}
+{% block titulo %}Meu Perfil{% endblock %}
+{% block conteudo %}
+<div class="titulo"><span class="eyebrow">Minha conta</span><h1>Meu Perfil</h1><p>Gerencie suas informações pessoais e mantenha seus dados atualizados.</p></div>
+<div class="formbox"><h2>Informações pessoais</h2>
+<form method="post">{% csrf_token %}
+    <div class="campo"><label>Nome</label><input type="text" name="nome" value="{{ user.first_name }}" placeholder="Digite seu nome"></div>
+    <div class="campo"><label>Sobrenome</label><input type="text" name="sobrenome" value="{{ user.last_name }}" placeholder="Digite seu sobrenome"></div>
+    <div class="campo"><label>E-mail</label><input type="email" name="email" value="{{ user.email }}"></div>
+    <button class="btn bloco" type="submit">Salvar alterações</button></form>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<div class="topo" style="margin:0;align-items:center"><div><b>Segurança da conta</b><p class="ajuda">Mantenha sua senha atualizada.</p></div><a class="btn claro sm" href="{% url 'alterar-senha' %}">Alterar senha</a></div></div>
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

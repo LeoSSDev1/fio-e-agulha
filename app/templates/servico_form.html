@@ -1,0 +1,9 @@
+{% extends 'template.html' %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<div class="titulo"><span class="eyebrow">Gerenciamento</span><h1>{{ titulo }}</h1><p>Preencha as informações do serviço do catálogo.</p></div>
+<div class="formbox largo"><h2>Informações do Serviço</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include '_campos.html' %}
+<button class="btn bloco" type="submit">{% if editando %}Salvar Alterações{% else %}Cadastrar Serviço{% endif %}</button>
+<a class="btn claro bloco" style="margin-top:8px" href="{% url 'servicos' %}">Cancelar</a></form></div>
+{% endblock %}

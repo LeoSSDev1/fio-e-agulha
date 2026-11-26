@@ -1,0 +1,21 @@
+FIO & AGULHA - Projeto Django (WEB III)
+
+COMO RODAR (Windows):
+  1. Instale o Python (marque "Add to PATH") e extraia esta pasta.
+  2. Abra o terminal DENTRO da pasta e rode:
+       python -m venv venv
+       venv\Scripts\activate
+       pip install -r requirements.txt
+       python manage.py runserver
+  3. Abra http://127.0.0.1:8000
+
+LOGINS DE EXEMPLO (criados por "python manage.py seed"):
+  admin / admin12345  -> vai direto para o painel /admin/
+  ana   / ana12345    -> cliente, vai para o Dashboard
+
+OBSERVACOES:
+  - O banco local (db.sqlite3) ja vem pronto com dados de exemplo.
+  - Quem Somos / Equipe usam o Supabase (chave no arquivo .env). Precisa de internet.
+  - Os produtos parceiros vem de https://fakestoreapi.com (precisa de internet).
+  - "Esqueceu a senha": o e-mail com o link aparece no TERMINAL onde o servidor roda.
+  - Nao compartilhe o arquivo .env (contem a chave do Supabase).

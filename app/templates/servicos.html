@@ -1,0 +1,23 @@
+{% extends 'template.html' %}
+{% block titulo %}Serviços{% endblock %}
+{% block conteudo %}
+<div class="topo"><div><span class="eyebrow">Painel administrativo</span><h1>Gerenciamento de Serviços</h1><p class="ajuda">Gerencie, consulte e acompanhe seus serviços.</p></div><a class="btn" href="{% url 'addServico' %}">+ Novo Serviço</a></div>
+<div class="stats">
+    <div class="stat"><small>Total de serviços</small><b>{{ total }}</b></div>
+    <div class="stat"><small>Menor preço</small><b>R$ {{ mais_barato.preco|default:"0,00" }}</b></div>
+    <div class="stat"><small>Maior preço</small><b>R$ {{ mais_caro.preco|default:"0,00" }}</b></div>
+    <div class="stat"><small>Situação</small><b>{{ ativos }} ativo{{ ativos|pluralize }}</b></div>
+</div>
+<div class="card borda"><h3>Filtros e pesquisa</h3>
+<form class="busca" method="get" style="margin-top:10px"><input type="text" name="busca" value="{{ busca }}" placeholder="Pesquisar serviço pelo nome..."><button class="btn">Buscar</button></form>
+<p class="ajuda">Filtrar por categoria</p><div class="chips">{% for c,u,on in cats %}<a class="chip{% if on %} on{% endif %}" href="{{ u }}">{{ c.nome }}</a>{% endfor %}</div>
+<p class="ajuda">Filtrar por preço</p><div class="chips">{% for r,u,on in faixas %}<a class="chip{% if on %} on{% endif %}" href="{{ u }}">{{ r }}</a>{% endfor %}</div>
+<p class="ajuda">Ordenar serviços</p><div class="chips">{% for r,u,on in ordens %}<a class="chip{% if on %} on{% endif %}" href="{{ u }}">{{ r }}</a>{% endfor %}<a class="chip limpar" href="{% url 'servicos' %}">Limpar filtros</a></div></div>
+<h2 class="secao">Serviços cadastrados</h2>
+<div class="tabela"><table><thead><tr><th>Imagem</th><th>Serviço</th><th>Descrição</th><th>Categoria</th><th>Preço</th><th>Ações</th></tr></thead><tbody>
+{% for s in servicos %}<tr><td>{% if s.imagem %}<img src="{{ s.imagem.url }}" alt="">{% endif %}</td><td><b>{{ s.nome }}</b>{% if not s.ativo %} <span class="tag">inativo</span>{% endif %}</td><td>{{ s.descricao }}</td><td>{{ s.categoria|default:"-" }}</td><td><b>R$ {{ s.preco }}</b></td>
+<td style="white-space:nowrap"><a class="btn claro sm" href="{% url 'editServico' s.id %}">Editar</a>
+<form method="post" action="{% url 'delServico' s.id %}" style="display:inline" onsubmit="return confirm('Excluir este serviço?');">{% csrf_token %}<button class="btn perigo sm">Excluir</button></form></td></tr>
+{% empty %}<tr><td colspan="6">Nenhum serviço encontrado.</td></tr>{% endfor %}</tbody></table></div>
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

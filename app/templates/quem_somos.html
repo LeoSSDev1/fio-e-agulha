@@ -1,0 +1,14 @@
+{% extends 'template.html' %}
+{% block titulo %}Quem Somos{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>Quem Somos</h1><p>O Fio & Agulha nasceu da paixão por costura e moda. Há anos transformamos tecidos em peças com identidade, unindo o cuidado artesanal à praticidade do atendimento online.</p></div>
+{% if erro %}<div class="msg error">Não foi possível carregar a equipe agora. Tente novamente em instantes.</div>{% endif %}
+<div class="grid">
+{% for i in equipe %}
+    <div class="card membro">
+        {% if i.foto_url %}<img class="foto cover" src="{{ i.foto_url }}" alt="{{ i.nome }}">{% else %}<div class="inicial">{{ i.nome|slice:":1" }}</div>{% endif %}
+        <div class="corpo"><h3>{{ i.nome }}</h3><span class="tag">{{ i.cargo }}</span><p>{{ i.biografia }}</p></div>
+    </div>
+{% empty %}{% if not erro %}<p>Nenhum integrante cadastrado.</p>{% endif %}{% endfor %}
+</div>
+{% endblock %}

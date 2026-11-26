@@ -1,0 +1,11 @@
+{% extends 'template.html' %}
+{% block titulo %}Meus Pedidos{% endblock %}
+{% block conteudo %}
+<div class="topo"><div><h1>Meus Pedidos</h1><p class="ajuda">Acompanhe os serviços que você adquiriu.</p></div><a class="btn" href="{% url 'produtos' %}">Continuar comprando</a></div>
+{% for p in pedidos %}
+<div class="card pedido">{% if p.servico.imagem %}<img src="{{ p.servico.imagem.url }}" alt="">{% endif %}
+<div class="info"><h3>{{ p.nome_servico }}</h3><p>{{ p.servico.descricao }}</p><p>Comprado em: {{ p.criado_em|date:"d/m/Y H:i" }}</p></div><b class="preco">R$ {{ p.preco }}</b></div>
+{% empty %}<div class="card borda"><p>Você ainda não fez nenhum pedido. <a href="{% url 'produtos' %}"><b>Ver produtos</b></a></p></div>{% endfor %}
+{% if pedidos %}<div class="total"><span>Total das compras</span><b>R$ {{ total }}</b></div>{% endif %}
+<p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}
